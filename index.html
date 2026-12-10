@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stefano Ferrua — Sports Photography & Visual Design</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="header-top">
+            <div>
+                <h1>STEFANO FERRUA</h1>
+                <p class="subtitle">Sports Photography & Visual Design — Piemonte, IT</p>
+            </div>
+            <nav class="main-nav">
+                <a href="#work">Portfolio</a>
+                <a href="#about">About & Press</a>
+                <a href="#contact">Contatti</a>
+            </nav>
+        </div>
+
+        <!-- Barra filtri categorie -->
+        <div id="filter-bar" class="filter-bar" role="tablist"></div>
+    </header>
+
+    <main id="work">
+        <!-- Griglia fotografica -->
+        <div id="gallery-grid" class="gallery-grid"></div>
+    </main>
+
+    <section id="about" class="about-section">
+        <div class="about-grid">
+            <div class="about-bio">
+                <h2>ABOUT</h2>
+                <p>Fotografo sportivo e visual designer basato in Piemonte, specializzato nel racconto del calcio a bordo campo: azione, tensione emotiva e dettagli dietro le quinte.</p>
+                <p>Fotografo ufficiale e content creator per il Chisola Calcio (Serie D), con scatti pubblicati regolarmente su testate sportive e stampa locale.</p>
+            </div>
+            <div class="about-press">
+                <h2>PUBLISHED ON & CREDITS</h2>
+                <ul>
+                    <li><strong>La Stampa</strong> — Edizione cartacea / Cronaca sportiva</li>
+                    <li><strong>Piemontesport</strong> — Reportage e gallerie matchday</li>
+                    <li><strong>ASD Chisola Calcio</strong> — Fotografia ufficiale & Visual Design</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact" class="site-footer">
+        <div class="footer-content">
+            <div>
+                <h2>CONTATTI & ACCREDITI</h2>
+                <p>Disponibile per incarichi matchday, ritratti media day e progetti grafici.</p>
+            </div>
+            <div class="contact-links">
+                <a href="mailto:info@stefanoferrua.it" class="btn-contact">info@stefanoferrua.it</a>
+                <a href="https://www.instagram.com/stefanoferrua" target="_blank" rel="noopener">Instagram ↗</a>
+            </div>
+        </div>
+        <p class="copyright">© 2026 Stefano Ferrua. Tutti i diritti riservati.</p>
+    </footer>
+
+    <!-- Lightbox con frecce e contatore -->
+    <div id="lightbox" class="lightbox" aria-hidden="true">
+        <button class="lightbox-close" id="lb-close" aria-label="Chiudi">&times;</button>
+        <button class="lightbox-nav lightbox-prev" id="lb-prev" aria-label="Foto precedente">&#10094;</button>
+        
+        <div class="lightbox-stage" id="lb-stage">
+            <img id="lightbox-img" src="" alt="">
+            <div class="lightbox-meta">
+                <span id="lightbox-caption"></span>
+                <span id="lightbox-counter"></span>
+            </div>
+        </div>
+
+        <button class="lightbox-nav lightbox-next" id="lb-next" aria-label="Foto successiva">&#10095;</button>
+    </div>
+
+    <script src="galleria.js"></script>
+</body>
+</html>
