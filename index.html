@@ -1,83 +1,91 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="it">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Stefano Ferrua — Sports Photography & Visual Design</title>
-    <link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Stefano Ferrua — Sports Photography &amp; Visual Design</title>
+<meta name="description" content="Portfolio di Stefano Ferrua, fotografo sportivo e visual designer a Torino. Juventus Women, Juventus U19, Chisola Calcio, Milan Futuro, Torino U19.">
+<meta property="og:title" content="Stefano Ferrua — Sports Photography &amp; Visual Design">
+<meta property="og:description" content="Fotografia sportiva a bordo campo e visual design. Torino, Italia.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=Inter+Tight:wght@500;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <header class="site-header">
-        <div class="header-top">
-            <div>
-                <h1>STEFANO FERRUA</h1>
-                <p class="subtitle">Sports Photography & Visual Design — Piemonte, IT</p>
-            </div>
-            <nav class="main-nav">
-                <a href="#work">Portfolio</a>
-                <a href="#about">About & Press</a>
-                <a href="#contact">Contatti</a>
-            </nav>
-        </div>
+<header class="site-header" id="header">
+  <a class="brand lbl" href="#top">Stefano Ferrua</a>
+  <nav class="lbl" aria-label="Principale">
+    <a href="#portfolio">Portfolio</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
 
-        <!-- Barra filtri categorie -->
-        <div id="filter-bar" class="filter-bar" role="tablist"></div>
-    </header>
-
-    <main id="work">
-        <!-- Griglia fotografica -->
-        <div id="gallery-grid" class="gallery-grid"></div>
-    </main>
-
-    <section id="about" class="about-section">
-        <div class="about-grid">
-            <div class="about-bio">
-                <h2>ABOUT</h2>
-                <p>Fotografo sportivo e visual designer basato in Piemonte, specializzato nel racconto del calcio a bordo campo: azione, tensione emotiva e dettagli dietro le quinte.</p>
-                <p>Fotografo ufficiale e content creator per il Chisola Calcio (Serie D), con scatti pubblicati regolarmente su testate sportive e stampa locale.</p>
-            </div>
-            <div class="about-press">
-                <h2>PUBLISHED ON & CREDITS</h2>
-                <ul>
-                    <li><strong>La Stampa</strong> — Edizione cartacea / Cronaca sportiva</li>
-                    <li><strong>Piemontesport</strong> — Reportage e gallerie matchday</li>
-                    <li><strong>ASD Chisola Calcio</strong> — Fotografia ufficiale & Visual Design</li>
-                </ul>
-            </div>
-        </div>
-    </section>
-
-    <footer id="contact" class="site-footer">
-        <div class="footer-content">
-            <div>
-                <h2>CONTATTI & ACCREDITI</h2>
-                <p>Disponibile per incarichi matchday, ritratti media day e progetti grafici.</p>
-            </div>
-            <div class="contact-links">
-                <a href="mailto:info@stefanoferrua.it" class="btn-contact">info@stefanoferrua.it</a>
-                <a href="https://www.instagram.com/stefanoferrua" target="_blank" rel="noopener">Instagram ↗</a>
-            </div>
-        </div>
-        <p class="copyright">© 2026 Stefano Ferrua. Tutti i diritti riservati.</p>
-    </footer>
-
-    <!-- Lightbox con frecce e contatore -->
-    <div id="lightbox" class="lightbox" aria-hidden="true">
-        <button class="lightbox-close" id="lb-close" aria-label="Chiudi">&times;</button>
-        <button class="lightbox-nav lightbox-prev" id="lb-prev" aria-label="Foto precedente">&#10094;</button>
-        
-        <div class="lightbox-stage" id="lb-stage">
-            <img id="lightbox-img" src="" alt="">
-            <div class="lightbox-meta">
-                <span id="lightbox-caption"></span>
-                <span id="lightbox-counter"></span>
-            </div>
-        </div>
-
-        <button class="lightbox-nav lightbox-next" id="lb-next" aria-label="Foto successiva">&#10095;</button>
+<main id="top">
+  <section class="hero" id="hero">
+    <img class="hero__img" src="img/copertina.jpg" alt="Ritratto di Stefano Ferrua" onerror="this.remove()">
+    <div class="hero__txt">
+      <h1 class="disp"><span>Stefano</span><span>Ferrua</span></h1>
+      <p class="lbl hero__role">Sports Photography &amp; Visual Design</p>
     </div>
+    <p class="lbl hero__meta"><span>Turin, Italy</span><span>2026</span></p>
+  </section>
 
-    <script src="galleria.js"></script>
+  <section class="portfolio" id="portfolio" aria-label="Portfolio">
+    <div class="filters" id="filters" role="group" aria-label="Filtra per progetto"></div>
+    <div id="chapters"></div>
+  </section>
+
+  <section class="about" id="about">
+    <figure class="about__fig"><img src="img/ritratto.jpg" alt="Stefano Ferrua, ritratto" loading="lazy" onerror="this.remove()"></figure>
+    <div class="about__txt">
+      <p class="lbl">About me</p>
+      <h2 class="disp">Stefano<br>Ferrua</h2>
+      <div class="bio">
+        <p>Ciao, piacere Stefano! Sono un fotografo e grafico con base a Torino.</p>
+        <p>Mi sono formato in ambito comunicativo, grafico e fotografico e negli ultimi anni ho iniziato a trasformare questa formazione in esperienze concrete, soprattutto nel mondo dello sport e della musica.</p>
+        <p>Nella fotografia mi interessa raccontare quello che succede davanti all'obiettivo, cercando di dare alle immagini un'identità che vada oltre la semplice documentazione dell'evento: luci, ombre, tensione agonistica e dettagli dietro le quinte.</p>
+        <p>Ho iniziato dalla fotografia sportiva, seguendo realtà locali e lavorando anche sulla loro comunicazione visiva, fino a vedere i miei scatti pubblicati su testate sportive e stampa locale.</p>
+      </div>
+
+      <h3 class="lbl sub">Press</h3>
+      <dl class="press">
+        <div><dt>La Stampa</dt><dd class="lbl">Edizione cartacea / Cronaca sportiva</dd></div>
+        <div><dt>Piemontesport</dt><dd class="lbl">Reportage e gallerie matchday</dd></div>
+        <div><dt>ASD Chisola Calcio</dt><dd class="lbl">Fotografia ufficiale &amp; Visual Design</dd></div>
+      </dl>
+
+      <h3 class="lbl sub" id="contact">Contact</h3>
+      <dl class="contact">
+        <div><dt class="lbl">Instagram</dt><dd><a href="https://www.instagram.com/stefanoferrua/" target="_blank" rel="noopener">@stefanoferrua</a></dd></div>
+        <div><dt class="lbl">Email</dt><dd><a href="mailto:info@stefanoferrua.it">info@stefanoferrua.it</a></dd></div>
+        <div><dt class="lbl">Phone</dt><dd><a href="tel:+393408453236">+39 340 845 3236</a> <a class="wa lbl" href="https://wa.me/393408453236" target="_blank" rel="noopener">WhatsApp</a></dd></div>
+      </dl>
+    </div>
+  </section>
+</main>
+
+<footer class="foot lbl">
+  <span>Turin, Italy</span>
+  <span class="foot__links">
+    <a href="https://www.instagram.com/stefanoferrua/" target="_blank" rel="noopener">Instagram</a>
+    <a href="mailto:info@stefanoferrua.it">Email</a>
+    <a href="tel:+393408453236">Phone</a>
+  </span>
+  <span>2026</span>
+</footer>
+
+<div class="lightbox" id="lb" role="dialog" aria-modal="true" aria-label="Galleria a schermo intero" hidden>
+  <button class="lb__close lbl" id="lbClose" aria-label="Chiudi (ESC)">Esc</button>
+  <button class="lb__nav lb__prev" id="lbPrev" aria-label="Foto precedente">&larr;</button>
+  <button class="lb__nav lb__next" id="lbNext" aria-label="Foto successiva">&rarr;</button>
+  <img class="lb__img" id="lbImg" alt="">
+  <p class="lb__cap lbl"><span id="lbCap"></span><span id="lbCount"></span></p>
+</div>
+
+<script src="galleria.js"></script>
 </body>
 </html>
