@@ -63,26 +63,32 @@ function planRows(list) {
 }
 
 /* ---------- Capitoli ---------- */
-const state = new Map(); // id -> { c, section, photos, loaded }
+const state = new Map(); // id -> { c, section, body, btn, photos, loaded, open }
+const CHEVRON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M4 8.5l8 8 8-8"/></svg>';
+let single = false;
 
 CHAPTERS.forEach((c, idx) => {
   const sec = document.createElement('section');
   sec.className = 'ch' + (idx % 2 ? ' ch--dark' : '');
   sec.id = c.id;
   sec.setAttribute('aria-label', c.title);
-  sec.innerHTML = `<header class="ch__head"><p class="lbl">SPORTS PHOTOGRAPHY</p><h3>${c.title}</h3><p class="lbl">${c.sub}</p></header><div class="ch__body"></div>`;
+  sec.innerHTML = `<header class="ch__head"><div><p class="lbl">SPORTS PHOTOGRAPHY</p><h3>${c.title}</h3><p class="lbl">${c.sub}</p></div>
+    <button class="toggle" type="button" aria-expanded="false" aria-controls="${c.id}-body" aria-label="Mostra le foto di ${c.title}">${CHEVRON}</button></header>
+    <div class="ch__body" id="${c.id}-body" hidden></div>`;
   chaptersEl.appendChild(sec);
-  state.set(c.id, { c, section: sec, photos: [], loaded: false });
+  const s = { c, section: sec, body: sec.querySelector('.ch__body'), btn: sec.querySelector('.toggle'), photos: [], loaded: false, open: false };
+  s.btn.addEventListener('click', () => { s.open = !s.open; sync(s); });
+  state.set(c.id, s);
 });
 
-const io = new IntersectionObserver(entries => {
-  entries.forEach(e => {
-    if (!e.isIntersecting) return;
-    const s = [...state.values()].find(v => v.section === e.target);
-    if (s && !s.loaded) { s.loaded = true; fill(s); }
-  });
-}, { rootMargin: '1400px 0px' });
-state.forEach(s => io.observe(s.section));
+/* Mostra o nasconde le foto: in "Tutti" solo su richiesta, in una categoria sempre */
+function sync(s) {
+  const expanded = single || s.open;
+  s.body.hidden = !expanded;
+  s.section.classList.toggle('ch--collapsed', !expanded);
+  s.btn.setAttribute('aria-expanded', String(expanded));
+  if (expanded && !s.loaded) { s.loaded = true; fill(s); }
+}
 
 async function fill(s) {
   const body = s.section.querySelector('.ch__body');
@@ -115,11 +121,13 @@ async function fill(s) {
 }
 
 /* ---------- Filtri ---------- */
-function setFilter(id) {
-  state.forEach((s, key) => { s.section.hidden = !(id === 'all' || id === key); });
+function setFilter(id, noScroll) {
+  single = id !== 'all';
+  document.body.classList.toggle('single', single);
+  state.forEach((s, key) => { s.section.hidden = !(id === 'all' || id === key); sync(s); });
   filtersEl.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.id === id)));
   const top = $('#portfolio').offsetTop;
-  if (scrollY > top) scrollTo({ top, behavior: 'smooth' });
+  if (!noScroll && scrollY > top) scrollTo({ top, behavior: 'smooth' });
 }
 [{ id: 'all', title: 'TUTTI' }, ...CHAPTERS].forEach(c => {
   const b = document.createElement('button');
@@ -127,7 +135,18 @@ function setFilter(id) {
   b.addEventListener('click', () => setFilter(c.id));
   filtersEl.appendChild(b);
 });
-setFilter('all');
+setFilter('all', true);
+
+/* About e Contact vivono nella vista "Tutti": dal piè di pagina di una categoria si torna lì */
+document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
+  const target = document.querySelector(a.getAttribute('href'));
+  if (!target) return;
+  if (single && (target.id === 'about' || target.id === 'contact' || target.id === 'portfolio')) {
+    e.preventDefault();
+    setFilter('all', true);
+    target.scrollIntoView();
+  }
+}));
 
 /* ---------- Header: solido dopo la copertina ---------- */
 const header = $('#header');
@@ -172,3 +191,42 @@ lb.addEventListener('touchend', e => {
   if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) show(pos + (dx < 0 ? 1 : -1));
   else if (dy > 90 && Math.abs(dy) > Math.abs(dx)) closeLB();
 }, { passive: true });
+
+/* ---------- Titolo in copertina: allineato al pixel ai margini ---------- */
+function fitHero() {
+  const h1 = $('#heroTitle'); if (!h1) return;
+  const lines = [...h1.children];
+  const ctx = document.createElement('canvas').getContext('2d');
+  const st = getComputedStyle(h1);
+  ctx.font = `${st.fontWeight} 100px ${st.fontFamily}`;
+  const ls = parseFloat(st.letterSpacing) / parseFloat(st.fontSize) * 100;
+  if ('letterSpacing' in ctx) ctx.letterSpacing = `${ls}px`;
+  const m = lines.map(l => { const t = ctx.measureText(l.textContent.toUpperCase()); return { l: -t.actualBoundingBoxLeft, w: t.actualBoundingBoxLeft + t.actualBoundingBoxRight }; });
+  const width = $('#hero').clientWidth - 2 * parseFloat(getComputedStyle($('#hero')).paddingLeft);
+  const k = width / Math.max(...m.map(x => x.w));
+  h1.style.fontSize = `${100 * k}px`;
+  lines.forEach((l, i) => { l.style.marginLeft = `${-m[i].l * k}px`; });
+}
+fitHero();
+document.fonts && document.fonts.ready.then(fitHero);
+addEventListener('resize', fitHero);
+
+/* ---------- Form contatti ---------- */
+const form = $('#form'), status = $('#formStatus');
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  const data = new FormData(form), btn = form.querySelector('.send');
+  if (data.get('_gotcha')) return;
+  if (form.action.includes('XXXXXXXX')) {   // endpoint non ancora configurato: apre il client di posta
+    const body = `${data.get('message')}\n\n— ${data.get('name')} (${data.get('email')})`;
+    location.href = `mailto:info@stefanoferrua.it?subject=${encodeURIComponent('Contatto dal portfolio')}&body=${encodeURIComponent(body)}`;
+    return;
+  }
+  btn.disabled = true; status.textContent = 'Invio in corso…';
+  try {
+    const r = await fetch(form.action, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
+    if (!r.ok) throw new Error();
+    form.reset(); status.textContent = 'Messaggio inviato. Ti rispondo presto.';
+  } catch { status.textContent = 'Invio non riuscito. Scrivimi a info@stefanoferrua.it.'; }
+  btn.disabled = false;
+});
