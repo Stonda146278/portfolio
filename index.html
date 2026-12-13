@@ -28,7 +28,7 @@
   <section class="hero" id="hero">
     <img class="hero__img" src="img/copertina.jpg" alt="Ritratto di Stefano Ferrua" onerror="this.remove()">
     <div class="hero__txt">
-      <h1 class="disp"><span>Stefano</span><span>Ferrua</span></h1>
+      <h1 class="disp" id="heroTitle"><span>Stefano</span><span>Ferrua</span></h1>
       <p class="lbl hero__role">Sports Photography &amp; Visual Design</p>
     </div>
     <p class="lbl hero__meta"><span>Turin, Italy</span><span>2026</span></p>
@@ -36,6 +36,7 @@
 
   <section class="portfolio" id="portfolio" aria-label="Portfolio">
     <div class="filters" id="filters" role="group" aria-label="Filtra per progetto"></div>
+    <p class="lbl note" id="note">Le fotografie sono in continuo aggiornamento.</p>
     <div id="chapters"></div>
   </section>
 
@@ -58,23 +59,33 @@
         <div><dt>ASD Chisola Calcio</dt><dd class="lbl">Fotografia ufficiale &amp; Visual Design</dd></div>
       </dl>
 
-      <h3 class="lbl sub" id="contact">Contact</h3>
-      <dl class="contact">
-        <div><dt class="lbl">Instagram</dt><dd><a href="https://www.instagram.com/stefanoferrua/" target="_blank" rel="noopener">@stefanoferrua</a></dd></div>
-        <div><dt class="lbl">Email</dt><dd><a href="mailto:info@stefanoferrua.it">info@stefanoferrua.it</a></dd></div>
-        <div><dt class="lbl">Phone</dt><dd><a href="tel:+393408453236">+39 340 845 3236</a> <a class="wa lbl" href="https://wa.me/393408453236" target="_blank" rel="noopener">WhatsApp</a></dd></div>
-      </dl>
     </div>
+  </section>
+
+  <section class="contact-sec" id="contact">
+    <div class="contact-sec__intro">
+      <p class="lbl">Contact</p>
+      <h2 class="disp">Scrivimi</h2>
+      <p class="contact-sec__lead">Per collaborazioni, servizi fotografici e progetti di visual design: compila il form e ti rispondo appena possibile.</p>
+      <p class="lbl alt">Oppure<br><a href="mailto:info@stefanoferrua.it">info@stefanoferrua.it</a><br><a href="https://www.instagram.com/stefanoferrua/" target="_blank" rel="noopener">Instagram @stefanoferrua</a></p>
+    </div>
+    <form class="form" id="form" action="https://formspree.io/f/XXXXXXXX" method="POST">
+      <label class="field"><span class="lbl">Nome</span><input name="name" type="text" autocomplete="name" required></label>
+      <label class="field"><span class="lbl">Email</span><input name="email" type="email" autocomplete="email" required></label>
+      <label class="field"><span class="lbl">Messaggio</span><textarea name="message" rows="5" required></textarea></label>
+      <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+      <div class="form__row"><button class="send lbl" type="submit">Invia messaggio</button><p class="lbl form__status" id="formStatus" role="status" aria-live="polite"></p></div>
+    </form>
   </section>
 </main>
 
 <footer class="foot lbl">
   <span>Turin, Italy</span>
-  <span class="foot__links">
+  <nav class="foot__links" aria-label="Piè di pagina">
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
     <a href="https://www.instagram.com/stefanoferrua/" target="_blank" rel="noopener">Instagram</a>
-    <a href="mailto:info@stefanoferrua.it">Email</a>
-    <a href="tel:+393408453236">Phone</a>
-  </span>
+  </nav>
   <span>2026</span>
 </footer>
 
