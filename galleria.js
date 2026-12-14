@@ -22,28 +22,72 @@ const CHAPTERS = [
 const $ = s => document.querySelector(s);
 const chaptersEl = $('#chapters'), filtersEl = $('#filters');
 
-/* ---------- Caricamento ---------- */
+/* ---------- Caricamento ----------
+   Per sapere se una foto esiste e quanto è grande (serve all'impaginazione) si leggono
+   solo i primi KB del file: le foto vere si scaricano poi solo quando si avvicinano allo schermo. */
 const loadImg = src => new Promise(res => {
   const i = new Image();
-  i.decoding = 'async';
-  i.onload = () => res(i);
+  i.onload = () => res({ src, w: i.naturalWidth, h: i.naturalHeight });
   i.onerror = () => res(null);
   i.src = src;
 });
+
+function jpegDims(u) {
+  try {
+    const v = new DataView(u.buffer, u.byteOffset, u.byteLength);
+    if (v.getUint16(0) !== 0xFFD8) return null;
+    let p = 2, orient = 1;
+    while (p + 9 < u.length) {
+      if (u[p] !== 0xFF) { p++; continue; }
+      const m = u[p + 1];
+      if (m === 0xFF) { p++; continue; }
+      const len = v.getUint16(p + 2);
+      if (m === 0xE1 && v.getUint32(p + 4) === 0x45786966) {            // Exif: orientamento
+        try {
+          const t = p + 10, le = v.getUint16(t) === 0x4949;
+          let q = t + v.getUint32(t + 4, le);
+          const n = v.getUint16(q, le); q += 2;
+          for (let k = 0; k < n; k++, q += 12) if (v.getUint16(q, le) === 0x0112) { orient = v.getUint16(q + 8, le); break; }
+        } catch (e) {}
+      }
+      if (m >= 0xC0 && m <= 0xCF && m !== 0xC4 && m !== 0xC8 && m !== 0xCC) {   // intestazione dimensioni
+        let h = v.getUint16(p + 5), w = v.getUint16(p + 7);
+        if (orient >= 5) [w, h] = [h, w];
+        return { w, h };
+      }
+      p += 2 + len;
+    }
+  } catch (e) {}
+  return null;
+}
+
+async function photoInfo(src) {
+  let r;
+  try { r = await fetch(src, { headers: { Range: 'bytes=0-196607' } }); }
+  catch (e) { return loadImg(src); }                 // es. aperto da file locale
+  if (!r.ok) return null;                            // foto inesistente: fine del capitolo
+  const rd = r.body.getReader(), chunks = []; let len = 0;
+  while (len < 196608) { const { done, value } = await rd.read(); if (done) break; chunks.push(value); len += value.length; }
+  rd.cancel();
+  const u = new Uint8Array(len); let o = 0;
+  chunks.forEach(c => { u.set(c, o); o += c.length; });
+  const d = jpegDims(u);
+  return d ? { src, ...d } : loadImg(src);
+}
 
 async function probe(c) {
   const found = [];
   for (let n = 1; n <= MAX_PHOTOS; n += BATCH) {
     const batch = await Promise.all(
-      Array.from({ length: Math.min(BATCH, MAX_PHOTOS - n + 1) }, (_, k) => loadImg(`${BASE}${c.folder}/foto-${n + k}.jpg`))
+      Array.from({ length: Math.min(BATCH, MAX_PHOTOS - n + 1) }, (_, k) => photoInfo(`${BASE}${c.folder}/foto-${n + k}.jpg`))
     );
-    for (const img of batch) { if (!img) return found; found.push(img); }
+    for (const info of batch) { if (!info) return found; found.push(info); }
   }
   return found;
 }
 
 /* ---------- Impaginazione editoriale (senza ritagli) ---------- */
-const ratio = i => i.naturalWidth / i.naturalHeight;
+const ratio = i => i.w / i.h;
 const isLand = i => ratio(i) >= 1.1;
 
 function planRows(list) {
@@ -110,8 +154,10 @@ async function fill(s) {
       b.setAttribute('aria-label', `${s.c.title}, foto ${idx + 1} di ${imgs.length}: apri a schermo intero`);
       const el = document.createElement('img');
       el.src = img.src; el.alt = `${s.c.title} — foto ${idx + 1}`;
-      el.width = img.naturalWidth; el.height = img.naturalHeight;
-      el.loading = 'lazy'; el.decoding = 'async';
+      el.width = img.w; el.height = img.h;
+      const first = single && idx < 2;
+      el.loading = first ? 'eager' : 'lazy'; el.decoding = 'async';
+      if (first) el.fetchPriority = 'high';
       b.appendChild(el);
       b.addEventListener('click', () => openLB(s, idx, b));
       r.appendChild(b);
