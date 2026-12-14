@@ -13,7 +13,7 @@ const CHAPTERS = [
   { id: 'juventus-women', folder: 'juve_femminile', title: 'JUVENTUS WOMEN', sub: 'SERIE A FEMMINILE — TURIN, ITALY — 2026', place: 'TURIN, ITALY' },
   { id: 'juventus-u19',   folder: 'juventus_u19',   title: 'JUVENTUS U19',   sub: 'PRIMAVERA — TURIN, ITALY — 2026',          place: 'TURIN, ITALY' },
   { id: 'chisola-calcio', folder: 'chisola',        title: 'CHISOLA CALCIO', sub: 'SERIE D — PIEMONTE, ITALY — 2026',         place: 'PIEMONTE, ITALY' },
-  { id: 'milan-futuro',   folder: 'milanfuturo',    title: 'MILAN FUTURO',   sub: 'SERIE C — ITALY — 2026',                   place: 'ITALY' },
+  { id: 'milan-futuro',   folder: 'milanfuturo',    title: 'MILAN FUTURO',   sub: 'SERIE D — ITALY — 2026',                   place: 'ITALY' },
   { id: 'torino-u19',     folder: 'torino_u19',     title: 'TORINO U19',     sub: 'PRIMAVERA — TURIN, ITALY — 2026',          place: 'TURIN, ITALY' },
   { id: 'stadio-olimpico',folder: 'olimpico',       title: 'STADIO OLIMPICO',sub: 'STADIO OLIMPICO GRANDE TORINO — TURIN, ITALY — 2026', place: 'TURIN, ITALY' },
   { id: 'skatepark',      folder: 'skate',          title: 'SKATEPARK VENICE BEACH', sub: 'VENICE BEACH — CALIFORNIA, USA', place: 'VENICE BEACH, USA' }
@@ -265,7 +265,7 @@ form.addEventListener('submit', async e => {
   if (data.get('_gotcha')) return;
   if (form.action.includes('XXXXXXXX')) {   // endpoint non ancora configurato: apre il client di posta
     const body = `${data.get('message')}\n\n— ${data.get('name')} (${data.get('email')})`;
-    location.href = `mailto:info@stefanoferrua.it?subject=${encodeURIComponent('Contatto dal portfolio')}&body=${encodeURIComponent(body)}`;
+    location.href = `mailto:info.stefanoferrua@gmail.com?subject=${encodeURIComponent('Contatto dal portfolio')}&body=${encodeURIComponent(body)}`;
     return;
   }
   btn.disabled = true; status.textContent = 'Invio in corso…';
@@ -273,6 +273,6 @@ form.addEventListener('submit', async e => {
     const r = await fetch(form.action, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
     if (!r.ok) throw new Error();
     form.reset(); status.textContent = 'Messaggio inviato. Ti rispondo presto.';
-  } catch { status.textContent = 'Invio non riuscito. Scrivimi a info@stefanoferrua.it.'; }
+  } catch { status.textContent = 'Invio non riuscito. Scrivimi a info.stefanoferrua@gmail.com.'; }
   btn.disabled = false;
 });
