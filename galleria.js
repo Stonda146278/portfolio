@@ -272,7 +272,7 @@ form.addEventListener('submit', async e => {
   try {
     const r = await fetch(form.action, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
     if (!r.ok) throw new Error();
-    form.reset(); status.textContent = 'Messaggio inviato. Ti rispondo presto.';
+    form.reset(); status.textContent = 'Messaggio inviato. Ti rispondo presto!';
   } catch { status.textContent = 'Invio non riuscito. Scrivimi a info.stefanoferrua@gmail.com.'; }
   btn.disabled = false;
 });
