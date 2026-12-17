@@ -3,11 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Stefano Ferrua — Sports Photography &amp; Visual Design</title>
-<meta name="description" content="Portfolio di Stefano Ferrua, fotografo sportivo e visual designer a Torino. Juventus Women, Juventus U19, Chisola Calcio, Milan Futuro, Torino U19.">
-<meta property="og:title" content="Stefano Ferrua — Sports Photography &amp; Visual Design">
-<meta property="og:description" content="Fotografia sportiva a bordo campo e visual design. Torino, Italia.">
+<title>Stefano Ferrua — Photography &amp; Visual Design</title>
+<meta name="description" content="Portfolio di Stefano Ferrua, fotografo e visual designer a Torino: sport, live music, reportage e backstage.">
+<meta property="og:title" content="Stefano Ferrua — Photography &amp; Visual Design">
+<meta property="og:description" content="Sport, live music, reportage e backstage. Fotografia e visual design, Torino.">
 <meta property="og:type" content="website">
+<meta name="robots" content="noai, noimageai">
+<meta name="author" content="Stefano Ferrua">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Stefano Ferrua","jobTitle":"Fotografo e visual designer","email":"info.stefanoferrua@gmail.com","homeLocation":{"@type":"Place","name":"Torino, Italia"},"sameAs":["https://www.instagram.com/stefanoferrua/"]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=Inter+Tight:wght@500;800;900&display=swap" rel="stylesheet">
@@ -29,15 +32,22 @@
     <img class="hero__img" src="img/foto_sfondo/fotosfondo-1.jpg" alt="Ritratto di Stefano Ferrua" fetchpriority="high" decoding="async" onerror="this.remove()">
     <div class="hero__txt">
       <h1 class="disp" id="heroTitle"><span>Stefano</span><span>Ferrua</span></h1>
-      <p class="lbl hero__role">Sports Photography &amp; Visual Design</p>
+      <p class="lbl hero__role">Photography &amp; Visual Design</p>
     </div>
-    <p class="lbl hero__meta"><span>Turin, Italy</span><span>2026</span></p>
+    <p class="lbl hero__meta"><span>Turin, Italy</span></p>
   </section>
 
   <section class="portfolio" id="portfolio" aria-label="Portfolio">
-    <div class="filters" id="filters" role="group" aria-label="Filtra per progetto"></div>
-    <p class="lbl note" id="note">Le fotografie sono in continuo aggiornamento.</p>
-    <div id="chapters"></div>
+    <div id="home">
+      <p class="lbl pf-label">Portfolio</p>
+      <div class="covers" id="covers"></div>
+    </div>
+    <div id="catView" hidden>
+      <nav class="groupbar" id="groupbar" aria-label="Categorie"></nav>
+      <header class="ghead" id="ghead"></header>
+      <nav class="filters" id="filters" aria-label="Progetti"></nav>
+      <div id="chapters"></div>
+    </div>
   </section>
 
   <section class="about" id="about">
@@ -45,20 +55,22 @@
     <div class="about__txt">
       <p class="lbl">About me</p>
       <h2 class="disp">Stefano<br>Ferrua</h2>
+      <p class="lead">Fotografo e visual designer con base a Torino. Mi occupo di sport, musica dal vivo, reportage e backstage di set.</p>
       <div class="bio">
         <p>Ciao, piacere Stefano! Sono un fotografo e grafico con base a Torino.</p>
         <p>Mi sono formato in ambito comunicativo, grafico e fotografico e negli ultimi anni ho iniziato a trasformare questa formazione in esperienze concrete, soprattutto nel mondo dello sport e della musica.</p>
         <p>Nella fotografia mi interessa raccontare quello che succede davanti all'obiettivo, cercando di dare alle immagini un'identità che vada oltre la semplice documentazione dell'evento: luci, ombre, tensione agonistica e dettagli dietro le quinte.</p>
         <p>Ho iniziato dalla fotografia sportiva, seguendo realtà locali e lavorando anche sulla loro comunicazione visiva, fino a vedere i miei scatti pubblicati su testate sportive e stampa locale.</p>
       </div>
-
-      <h3 class="lbl sub">Press</h3>
-      <dl class="press">
-        <div><dt>La Stampa</dt><dd class="lbl">Edizione cartacea / Cronaca sportiva</dd></div>
-        <div><dt>Piemontesport</dt><dd class="lbl">Reportage e gallerie matchday</dd></div>
-        <div><dt>ASD Chisola Calcio</dt><dd class="lbl">Fotografia ufficiale &amp; Visual Design</dd></div>
+      <!-- Per aggiungere righe (formazione, attrezzatura, clienti, mostre...) copia un blocco <div><dt>…</dt><dd>…</dd></div> -->
+      <dl class="facts">
+        <div><dt class="lbl">Specializzazioni</dt><dd><span>Fotografia sportiva a bordo campo</span><span>Fotografia di concerti e live</span><span>Reportage e street photography</span><span>Backstage e fotografia di set</span><span>Visual design e comunicazione visiva</span></dd></div>
+        <div><dt class="lbl">Sport</dt><dd><span><strong>ASD Chisola Calcio</strong> — Fotografia ufficiale &amp; visual design, Serie D</span><span>Juventus Women</span><span>Juventus U19</span><span>Milan Futuro</span><span>Torino U19</span></dd></div>
+        <div><dt class="lbl">Live music</dt><dd><span>Shiva, Sayf, Sarah Toscano, 22Simba, Simone Bernini, Medusa</span><span class="dim">Inalpi Arena, Teatro Concordia, Hiroshima Mon Amour</span></dd></div>
+        <div><dt class="lbl">Progetti</dt><dd><span><strong>BoPa in Senegal</strong> — il villaggio di M’Boro e l’arrivo della troupe di Io Capitano</span><span><strong>Backstage</strong> — i set dei cortometraggi di Stefano Ressico</span></dd></div>
+        <div><dt class="lbl">Press</dt><dd><span><strong>La Stampa</strong> — Edizione cartacea, cronaca sportiva</span><span><strong>Piemontesport</strong> — Reportage e gallerie matchday</span></dd></div>
+        <div><dt class="lbl">Servizi</dt><dd><span>Copertura di partite ed eventi per club e media</span><span>Concerti e live per artisti, venue e uffici stampa</span><span>Reportage e progetti editoriali</span><span>Contenuti e identità visiva per social e comunicazione</span></dd></div>
       </dl>
-
     </div>
   </section>
 
@@ -66,7 +78,7 @@
     <div class="contact-sec__intro">
       <p class="lbl">Contact</p>
       <h2 class="disp">Scrivimi</h2>
-      <p class="contact-sec__lead">Per collaborazioni, servizi fotografici e progetti di visual design: compila il form e ti rispondo appena possibile.</p>
+      <p class="contact-sec__lead">Per collaborazioni, incarichi fotografici, licenze d’uso e progetti di visual design: compila il form e ti rispondo appena possibile.</p>
       <p class="lbl alt">Oppure<br><a href="mailto:info.stefanoferrua@gmail.com">info.stefanoferrua@gmail.com</a><br><a href="https://www.instagram.com/stefanoferrua/" target="_blank" rel="noopener">Instagram @stefanoferrua</a></p>
     </div>
     <form class="form" id="form" action="https://formspree.io/f/xnpvdbrj" method="POST">
@@ -86,7 +98,7 @@
     <a href="#contact">Contact</a>
     <a href="https://www.instagram.com/stefanoferrua/" target="_blank" rel="noopener">Instagram</a>
   </nav>
-  <span>2026</span>
+  <span>© <span id="yr"></span> Stefano Ferrua</span>
 </footer>
 
 <div class="lightbox" id="lb" role="dialog" aria-modal="true" aria-label="Galleria a schermo intero" hidden>
@@ -94,8 +106,11 @@
   <button class="lb__nav lb__prev" id="lbPrev" aria-label="Foto precedente">&larr;</button>
   <button class="lb__nav lb__next" id="lbNext" aria-label="Foto successiva">&rarr;</button>
   <img class="lb__img" id="lbImg" alt="">
+  <span class="lb__mark lbl">© Stefano Ferrua</span>
   <p class="lb__cap lbl"><span id="lbCap"></span><span id="lbCount"></span></p>
 </div>
+
+<div class="toast lbl" id="toast" role="status" hidden>© Stefano Ferrua — tutti i diritti riservati. Le fotografie non sono scaricabili. Per licenze e usi: <a href="mailto:info.stefanoferrua@gmail.com">info.stefanoferrua@gmail.com</a></div>
 
 <script src="galleria.js"></script>
 </body>
