@@ -3,20 +3,44 @@
    Per aggiungere foto: carica foto-1.jpg, foto-2.jpg, ... nella
    cartella del capitolo (img/<folder>/). Le foto vengono trovate
    in automatico, in ordine, fino alla prima mancante.
-   Per modificare titoli o sottotitoli cambia l'elenco qui sotto.
+   Per modificare titoli, sottotitoli o testi cambia l'elenco GROUPS qui sotto.
    ========================================================== */
 const BASE = 'img/';
 const MAX_PHOTOS = 80;   // limite di sicurezza per capitolo
 const BATCH = 8;         // quante foto controllare in parallelo
 
-const CHAPTERS = [
-  { id: 'juventus-women', folder: 'juve_femminile', title: 'JUVENTUS WOMEN', sub: 'SERIE A FEMMINILE — TURIN, ITALY — 2026', place: 'TURIN, ITALY' },
-  { id: 'juventus-u19',   folder: 'juventus_u19',   title: 'JUVENTUS U19',   sub: 'PRIMAVERA — TURIN, ITALY — 2026',          place: 'TURIN, ITALY' },
-  { id: 'chisola-calcio', folder: 'chisola',        title: 'CHISOLA CALCIO', sub: 'SERIE D — PIEMONTE, ITALY — 2026',         place: 'PIEMONTE, ITALY' },
-  { id: 'milan-futuro',   folder: 'milanfuturo',    title: 'MILAN FUTURO',   sub: 'SERIE D — ITALY — 2026',                   place: 'ITALY' },
-  { id: 'torino-u19',     folder: 'torino_u19',     title: 'TORINO U19',     sub: 'PRIMAVERA — TURIN, ITALY — 2026',          place: 'TURIN, ITALY' },
-  { id: 'stadio-olimpico',folder: 'olimpico',       title: 'STADIO OLIMPICO',sub: 'STADIO OLIMPICO GRANDE TORINO — TURIN, ITALY — 2026', place: 'TURIN, ITALY' },
-  { id: 'skatepark',      folder: 'skate',          title: 'SKATEPARK VENICE BEACH', sub: 'VENICE BEACH — CALIFORNIA, USA', place: 'VENICE BEACH, USA' }
+const GROUPS = [
+  { id: 'sport', title: 'SPORT', cover: 'img/copertine/sport.jpg', chapters: [
+    { id: 'juventus-women', folder: 'juve_femminile', title: 'JUVENTUS WOMEN', sub: 'SERIE A FEMMINILE — TURIN, ITALY — 2026', place: 'TURIN, ITALY' },
+    { id: 'chisola-calcio', folder: 'chisola',        title: 'CHISOLA CALCIO', sub: 'SERIE D — PIEMONTE, ITALY — 2026',         place: 'PIEMONTE, ITALY' },
+    { id: 'juventus-u19',   folder: 'juventus_u19',   title: 'JUVENTUS U19',   sub: 'PRIMAVERA — TURIN, ITALY — 2026',          place: 'TURIN, ITALY' },
+    { id: 'milan-futuro',   folder: 'milanfuturo',    title: 'MILAN FUTURO',   sub: 'SERIE D — ITALY — 2026',                   place: 'ITALY' },
+    { id: 'torino-u19',     folder: 'torino_u19',     title: 'TORINO U19',     sub: 'PRIMAVERA — TURIN, ITALY — 2026',          place: 'TURIN, ITALY' },
+    { id: 'stadio-olimpico',folder: 'olimpico',       title: 'STADIO OLIMPICO GRANDE TORINO', sub: 'TURIN, ITALY — 2026', place: 'TURIN, ITALY' },
+    { id: 'skatepark',      folder: 'skate',          title: 'SKATEPARK VENICE BEACH', sub: 'VENICE BEACH — CALIFORNIA, USA', place: 'VENICE BEACH, USA' }
+  ]},
+  { id: 'live-music', title: 'LIVE MUSIC', cover: 'img/copertine/live-music.jpg', chapters: [
+    { id: 'shiva',          folder: 'shiva',           title: 'SHIVA',          sub: 'VANGELO TOUR — INALPI ARENA — 2026',                place: 'INALPI ARENA' },
+    { id: 'sayf',           folder: 'sayf',            title: 'SAYF',           sub: 'SANTISSIMO TOUR — TEATRO CONCORDIA — 2026',         place: 'TEATRO CONCORDIA' },
+    { id: 'sarah-toscano',  folder: 'sarah_toscano',   title: 'SARAH TOSCANO',  sub: 'MET GALA TOUR — HIROSHIMA MON AMOUR — 2026',        place: 'HIROSHIMA MON AMOUR' },
+    { id: '22simba',        folder: '22simba',         title: '22SIMBA',        sub: 'MIRIA TOUR — TEATRO CONCORDIA — 2026',              place: 'TEATRO CONCORDIA' },
+    { id: 'simone-bernini', folder: 'simone_bernini',  title: 'SIMONE BERNINI', sub: 'PRIMA DATA DEL TOUR ESTIVO — RIVOLI — 2026',        place: 'RIVOLI' },
+    { id: 'medusa',         folder: 'medusa',          title: 'MEDUSA',         sub: 'EL BARRIO — 2024',                                  place: 'EL BARRIO' }
+  ]},
+  { id: 'global', title: 'GLOBAL', cover: 'img/copertine/global.jpg', chapters: [
+    { id: 'india',   folder: 'india',   title: 'INDIA',           sub: 'VIAGGIO — 2025', place: '2025',
+      text: 'Un viaggio in cui mi sono immerso nella cultura indiana, raccontandone le persone, le usanze e i costumi.' },
+    { id: 'senegal', folder: 'senegal', title: 'BOPA IN SENEGAL', sub: 'PROGETTO — M’BORO, SENEGAL', place: 'M’BORO, SENEGAL',
+      text: 'Il racconto dell’arrivo della carovana della troupe di Io Capitano nel villaggio di M’Boro e del paese stesso, tra le scuole e le strade.' },
+    { id: 'usa',     folder: 'usa',     title: 'USA',             sub: 'LOS ANGELES — SAN FRANCISCO — LAS VEGAS', place: '' }
+  ]},
+  { id: 'backstage', title: 'BACKSTAGE', cover: 'img/copertine/backstage.jpg',
+    text: 'Ho avuto il piacere di partecipare ai set di alcuni cortometraggi del giovane regista Stefano Ressico, sperimentando stili fotografici diversi per raccontarli.',
+    chapters: [
+    { id: 'bigboy',          folder: 'bigboy',          title: 'BIGBOY',             sub: 'BACKSTAGE DEL CORTOMETRAGGIO', place: 'BACKSTAGE' },
+    { id: 'guess-whos-back', folder: 'guess_whos_back', title: 'GUESS WHO’S BACK',   sub: 'BACKSTAGE DEL CORTOMETRAGGIO', place: 'BACKSTAGE' },
+    { id: 'il-colloquio',    folder: 'il_colloquio',    title: 'IL COLLOQUIO',       sub: 'BACKSTAGE DEL CORTOMETRAGGIO', place: 'BACKSTAGE' }
+  ]}
 ];
 
 const $ = s => document.querySelector(s);
@@ -106,26 +130,42 @@ function planRows(list) {
   return rows;
 }
 
-/* ---------- Capitoli ---------- */
-const state = new Map(); // id -> { c, section, body, btn, photos, loaded, open }
+/* ---------- Copertine, capitoli ---------- */
+const state = new Map(); // "gruppo/capitolo" -> { g, c, section, body, btn, photos, loaded, open }
 const CHEVRON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M4 8.5l8 8 8-8"/></svg>';
 let single = false;
+const coversEl = $('#covers');
 
-CHAPTERS.forEach((c, idx) => {
-  const sec = document.createElement('section');
-  sec.className = 'ch' + (idx % 2 ? ' ch--dark' : '');
-  sec.id = c.id;
-  sec.setAttribute('aria-label', c.title);
-  sec.innerHTML = `<header class="ch__head"><div><p class="lbl">SPORTS PHOTOGRAPHY</p><h3>${c.title}</h3><p class="lbl">${c.sub}</p></div>
-    <button class="toggle" type="button" aria-expanded="false" aria-controls="${c.id}-body" aria-label="Mostra le foto di ${c.title}">${CHEVRON}</button></header>
-    <div class="ch__body" id="${c.id}-body" hidden></div>`;
-  chaptersEl.appendChild(sec);
-  const s = { c, section: sec, body: sec.querySelector('.ch__body'), btn: sec.querySelector('.toggle'), photos: [], loaded: false, open: false };
-  s.btn.addEventListener('click', () => { s.open = !s.open; sync(s); });
-  state.set(c.id, s);
+GROUPS.forEach(g => {
+  // copertina della categoria: img/copertine/<id>.jpg, altrimenti la prima foto del primo progetto
+  const a = document.createElement('a');
+  a.className = 'cover'; a.href = '#' + g.id;
+  const img = new Image();
+  img.alt = ''; img.loading = 'lazy'; img.decoding = 'async'; img.src = g.cover;
+  img.addEventListener('error', () => {
+    if (!img.dataset.fb) { img.dataset.fb = '1'; img.src = `${BASE}${g.chapters[0].folder}/foto-1.jpg`; } else img.remove();
+  });
+  const n = String(g.chapters.length).padStart(2, '0');
+  a.append(img);
+  a.insertAdjacentHTML('beforeend', `<div class="cover__txt"><h3>${g.title}</h3><span class="lbl">${n} PROGETTI</span></div>`);
+  coversEl.appendChild(a);
+
+  g.chapters.forEach((c, idx) => {
+    const sec = document.createElement('section');
+    sec.className = 'ch' + (idx % 2 ? ' ch--dark' : '');
+    sec.id = `${g.id}-${c.id}`; sec.hidden = true;
+    sec.setAttribute('aria-label', c.title);
+    sec.innerHTML = `<header class="ch__head"><div><p class="lbl">${g.title}</p><h3>${c.title}</h3><p class="lbl">${c.sub}</p>${c.text ? `<p class="ch__text">${c.text}</p>` : ''}</div>
+      <button class="toggle" type="button" aria-expanded="false" aria-controls="${sec.id}-body" aria-label="Mostra le foto di ${c.title}">${CHEVRON}</button></header>
+      <div class="ch__body" id="${sec.id}-body" hidden></div>`;
+    chaptersEl.appendChild(sec);
+    const s = { g, c, section: sec, body: sec.querySelector('.ch__body'), btn: sec.querySelector('.toggle'), photos: [], loaded: false, open: false };
+    s.btn.addEventListener('click', () => { s.open = !s.open; sync(s); });
+    state.set(`${g.id}/${c.id}`, s);
+  });
 });
 
-/* Mostra o nasconde le foto: in "Tutti" solo su richiesta, in una categoria sempre */
+/* Mostra o nasconde le foto: nella vista di una categoria solo su richiesta, in un progetto sempre */
 function sync(s) {
   const expanded = single || s.open;
   s.body.hidden = !expanded;
@@ -166,33 +206,41 @@ async function fill(s) {
   });
 }
 
-/* ---------- Filtri ---------- */
-function setFilter(id, noScroll) {
-  single = id !== 'all';
-  document.body.classList.toggle('single', single);
-  state.forEach((s, key) => { s.section.hidden = !(id === 'all' || id === key); sync(s); });
-  filtersEl.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.id === id)));
-  const top = $('#portfolio').offsetTop;
-  if (!noScroll && scrollY > top) scrollTo({ top, behavior: 'smooth' });
-}
-[{ id: 'all', title: 'TUTTI' }, ...CHAPTERS].forEach(c => {
-  const b = document.createElement('button');
-  b.textContent = c.title; b.dataset.id = c.id; b.type = 'button';
-  b.addEventListener('click', () => setFilter(c.id));
-  filtersEl.appendChild(b);
-});
-setFilter('all', true);
+/* ---------- Navigazione: #categoria  e  #categoria/progetto (il tasto Indietro funziona) ---------- */
+const homeEl = $('#home'), catView = $('#catView'), groupbar = $('#groupbar'), ghead = $('#ghead');
 
-/* About e Contact vivono nella vista "Tutti": dal piè di pagina di una categoria si torna lì */
-document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
-  const target = document.querySelector(a.getAttribute('href'));
-  if (!target) return;
-  if (single && (target.id === 'about' || target.id === 'contact' || target.id === 'portfolio')) {
-    e.preventDefault();
-    setFilter('all', true);
-    target.scrollIntoView();
+function link(href, text, current) {
+  const a = document.createElement('a');
+  a.href = href; a.textContent = text;
+  if (current) a.setAttribute('aria-current', 'true');
+  return a;
+}
+function renderBars(g, ch) {
+  groupbar.replaceChildren(...GROUPS.map(x => link('#' + x.id, x.title, x === g)));
+  ghead.hidden = !!ch;
+  ghead.innerHTML = `<p class="lbl">Portfolio</p><h2>${g.title}</h2>${g.text ? `<p>${g.text}</p>` : ''}`;
+  filtersEl.replaceChildren(link('#' + g.id, 'TUTTI', !ch), ...g.chapters.map(c => link(`#${g.id}/${c.id}`, c.title, c === ch)));
+}
+function route(first) {
+  const raw = decodeURIComponent(location.hash.slice(1));
+  const [a, b] = raw.split('/');
+  const g = GROUPS.find(x => x.id === a);
+  const ch = g && g.chapters.find(c => c.id === b);
+  single = !!ch;
+  document.body.classList.toggle('cat', !!g);
+  document.body.classList.toggle('one', single);
+  homeEl.hidden = !!g; catView.hidden = !g;
+  if (g) {
+    renderBars(g, ch);
+    state.forEach(s => { const show = s.g === g && (!ch || s.c === ch); s.section.hidden = !show; if (show) sync(s); });
   }
-}));
+  const target = !g && ['about', 'contact', 'portfolio'].includes(raw) ? document.getElementById(raw) : null;
+  if (target) target.scrollIntoView();
+  else if (g) { const top = $('#portfolio').offsetTop; if (first || scrollY > top) scrollTo({ top, behavior: first ? 'auto' : 'smooth' }); }
+  else if (raw === 'top') scrollTo(0, 0);
+}
+addEventListener('hashchange', () => route());
+route(true);
 
 /* ---------- Header: solido dopo la copertina ---------- */
 const header = $('#header');
@@ -206,7 +254,7 @@ function show(i) {
   pos = (i + cur.photos.length) % cur.photos.length;
   lbImg.src = cur.photos[pos];
   lbImg.alt = `${cur.c.title} — foto ${pos + 1}`;
-  lbCap.textContent = `${cur.c.title} — ${cur.c.place}`;
+  lbCap.textContent = cur.c.place ? `${cur.c.title} — ${cur.c.place}` : cur.c.title;
   lbCount.textContent = `${String(pos + 1).padStart(2, '0')} / ${String(cur.photos.length).padStart(2, '0')}`;
   [pos + 1, pos - 1].forEach(k => { new Image().src = cur.photos[(k + cur.photos.length) % cur.photos.length]; });
 }
@@ -223,7 +271,11 @@ function closeLB() {
 $('#lbClose').addEventListener('click', closeLB);
 $('#lbPrev').addEventListener('click', () => show(pos - 1));
 $('#lbNext').addEventListener('click', () => show(pos + 1));
-lb.addEventListener('click', e => { if (e.target === lb) closeLB(); });
+lb.addEventListener('click', e => {   // si chiude cliccando fuori dalla foto
+  if (e.target !== lb) return;
+  const r = lbImg.getBoundingClientRect();
+  if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) closeLB();
+});
 document.addEventListener('keydown', e => {
   if (lb.hidden) return;
   if (e.key === 'Escape') closeLB();
@@ -272,7 +324,23 @@ form.addEventListener('submit', async e => {
   try {
     const r = await fetch(form.action, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
     if (!r.ok) throw new Error();
-    form.reset(); status.textContent = 'Messaggio inviato. Ti rispondo presto!';
+    form.reset(); status.textContent = 'Messaggio inviato. Ti rispondo presto.';
   } catch { status.textContent = 'Invio non riuscito. Scrivimi a info.stefanoferrua@gmail.com.'; }
   btn.disabled = false;
 });
+
+/* ---------- Protezione immagini ----------
+   Il tasto destro, il trascinamento e la pressione lunga sulle foto mostrano un avviso di copyright.
+   È un deterrente: chi vuole può comunque fare uno screenshot, per questo le foto sono pubblicate
+   a 2000 px e vanno esportate con il tuo copyright nei metadati. */
+const toast = $('#toast'); let toastTimer;
+function notice() {
+  toast.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { toast.hidden = true; }, 6500);
+}
+document.addEventListener('contextmenu', e => {
+  if (e.target.closest && e.target.closest('img, .ph, .cover, .lightbox, .hero, .about__fig')) { e.preventDefault(); notice(); }
+});
+document.addEventListener('dragstart', e => { if (e.target.tagName === 'IMG') e.preventDefault(); });
+$('#yr').textContent = new Date().getFullYear();
